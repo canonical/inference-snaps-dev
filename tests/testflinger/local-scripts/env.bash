@@ -9,7 +9,7 @@ export SNAP_NAME="gemma3"
 export SNAP_CHANNEL="latest/stable"
 
 # Drivers and other prerequisites to set up before installation of the snap
-export INSTALL_NVIDIA_DRIVER_VERSION="580-server"
+export INSTALL_NVIDIA_DRIVER_VERSION=""
 export INSTALL_INTEL_NPU_DRIVER=""
 export SNAP_CONNECTIONS=""
 
