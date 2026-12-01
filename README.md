@@ -19,6 +19,10 @@ A few Actions are available in the `.github/actions` folder:
 - [remove-label](./.github/actions/remove-label/action.yaml) - to remove a label from a PR after the associated workflow has run
 - [smoke-test](./.github/actions/smoke-test/action.yaml) - to run smoke tests against an installed snap
 
+## Tests
+- [tests/testflinger](./tests/testflinger/README.md) - hardware tests run on Testflinger. Used by `reuse-pr-build-test` on the `trigger-tests` label, or run manually.
+- [tests/agentic](./tests/agentic/README.md) - AI-driven end-to-end test of a snap, with triage of the defects it finds.
+
 ## Scripts
 This project contains a few scripts to help build, install, and upload the snaps:
 
