@@ -20,7 +20,15 @@ if [[ "$driver_version" == "latest" ]]; then
 fi
 
 echo "::group::Installing NVIDIA driver $driver_version"
-_run_retry sudo apt-get install -y nvidia-driver-"$driver_version"
+if _run "lspci | grep -qi nvswitch"; then
+  echo "NVSwitch detected; installing server driver with Fabric Manager"
+  _run_retry sudo apt-get install -y \
+    nvidia-driver-"$driver_version"-server \
+    nvidia-fabricmanager-"$driver_version" \
+    libnvidia-nscq-"$driver_version"
+else
+  _run_retry sudo apt-get install -y nvidia-driver-"$driver_version"
+fi
 
 # Reboot the device to load NVIDIA drivers
 # In background to avoid breaking the SSH connection prematurely
