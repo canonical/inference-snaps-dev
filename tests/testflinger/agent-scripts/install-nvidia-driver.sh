@@ -20,6 +20,7 @@ if [[ "$driver_version" == "latest" ]]; then
 fi
 
 echo "::group::Installing NVIDIA driver $driver_version"
+_run_retry sudo apt-get install -y pciutils
 if _run "lspci | grep -qi nvswitch"; then
   echo "NVSwitch detected; installing server driver with Fabric Manager"
   _run_retry sudo apt-get install -y \
