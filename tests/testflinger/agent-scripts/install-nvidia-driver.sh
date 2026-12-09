@@ -20,8 +20,16 @@ if [[ "$driver_version" == "latest" ]]; then
 fi
 
 echo "::group::Installing NVIDIA driver $driver_version"
+
 _run_retry sudo apt-get install -y pciutils
-if _run "lspci | grep -qi nvswitch"; then
+
+# NVSwitch systems with A100 or H100 NVSwitches (HGX A100/H100/H200) need the server driver with
+# Fabric Manager and NSCQ. 
+#
+# Fourth-generation NVSwitches (HGX B100/B200/B300) are not exposed as PCI devices, so they
+# are not detected here; they need a different setup (NVLSM, OFED) that this script doesn't cover.
+# https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html#gpu-baseboard-topologies
+if _run "lspci | grep -qE '(A100|H100) NVSwitch'"; then
   echo "NVSwitch detected; installing server driver with Fabric Manager"
   _run_retry sudo apt-get install -y \
     nvidia-driver-"$driver_version"-server \
