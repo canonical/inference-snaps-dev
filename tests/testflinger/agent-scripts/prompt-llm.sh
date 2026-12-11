@@ -25,7 +25,7 @@ echo "✔ Chat responded"
 echo "::endgroup::"
 
 echo "::group::Running benchmark"
-_run "git clone --depth 1 --branch v1.0.5 https://github.com/Yoosu-L/llmapibenchmark.git"
+_run "git clone --depth 1 --branch v1.0.11 https://github.com/Yoosu-L/llmapibenchmark.git"
 status_json=$(_run $SNAP_NAME status --format=json)
 api_url=$(echo "$status_json" | jq -r '.entrypoints.openai.url // empty')
 if [ -z "$api_url" ]; then
@@ -37,7 +37,7 @@ echo "API URL: $api_url"
 benchmark_result=$(_run "cd llmapibenchmark/cmd && DEBUG=true go run . --base-url=$api_url --concurrency=1 --format=json")
 echo "$benchmark_result"
 
-result_tps=$(echo "$benchmark_result" | jq .results[0].generation_speed)
+result_tps=$(echo "$benchmark_result" | jq .results[0].decode_tps)
 too_low=$(echo "$result_tps < $EXPECTED_TPS" | bc -l)
 
 echo "::notice::Machine: $dut_hostname, Engine: $selected_engine, TPS: $result_tps"
