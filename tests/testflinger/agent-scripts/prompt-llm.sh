@@ -37,7 +37,7 @@ echo "API URL: $api_url"
 benchmark_result=$(_run "cd llmapibenchmark/cmd && DEBUG=true go run . --base-url=$api_url --concurrency=1 --format=json")
 echo "$benchmark_result"
 
-result_tps=$(echo "$benchmark_result" | jq .results[0].generation_speed)
+result_tps=$(echo "$benchmark_result" | jq .results[0].decode_tps)
 too_low=$(echo "$result_tps < $EXPECTED_TPS" | bc -l)
 
 echo "::notice::Machine: $dut_hostname, Engine: $selected_engine, TPS: $result_tps"
