@@ -16,6 +16,13 @@
       "automerge": true,
       "automergeType": "pr",
       "ignoreTests": true
+    },
+    {
+      "description": "Delay llama.cpp builds updates to allow time for release assets to complete their build",
+      "matchDepNames": [
+        "canonical/llama.cpp-builds"
+      ],
+      "minimumReleaseAge": "6 hours"
     }
   ],
   "customManagers": [
