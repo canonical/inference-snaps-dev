@@ -28,6 +28,25 @@
       // Renovate bypasses the branch ruleset, so let Renovate itself gate the
       // merge on check status instead of GitHub's native auto-merge.
       "platformAutomerge": false
+    },
+    {
+      "description": "Automerge llama.cpp and openvino updates once checks and lab tests pass",
+      "matchDepNames": [
+        "canonical/llama.cpp-builds",
+        "openvinotoolkit/model_server"
+      ],
+      // Triggers the build and lab tests in reuse-pr-build-test
+      "labels": [
+        "trigger-tests"
+      ],
+      // The label is removed once tests start and Renovate doesn't re-add it,
+      // so never push new commits to an open PR: each version gets its own
+      // branch/PR (the stale one is autoclosed) and branches aren't rebased.
+      "branchTopic": "{{{depNameSanitized}}}-{{{newVersion}}}",
+      "rebaseWhen": "never",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
     }
   ],
   "customManagers": [
