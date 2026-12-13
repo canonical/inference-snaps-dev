@@ -13,6 +13,9 @@
         "dev"
       ],
       "commitBody": "[skip ci]",
+      "addLabels": [
+        "automerge"
+      ],
       "automerge": true,
       "automergeType": "pr",
       "ignoreTests": true
@@ -22,6 +25,9 @@
       "matchDepNames": [
         "canonical/inference-snaps",
         "canonical/inference-snaps-webui"
+      ],
+      "addLabels": [
+        "automerge"
       ],
       "automerge": true,
       "automergeType": "pr",
