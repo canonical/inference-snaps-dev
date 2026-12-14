@@ -2,5 +2,25 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "ignorePaths": [],
+  "includePaths": [
+    ".github/**",
+    "tests/testflinger/agent-scripts/prompt-llm.sh"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update llmapibenchmark release",
+      "managerFilePatterns": [
+        "tests/testflinger/agent-scripts/prompt-llm.sh"
+      ],
+      "matchStrings": [
+        "--branch (?<currentValue>v[^\\s]+) https://github\\.com/Yoosu-L/llmapibenchmark\\.git"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "Yoosu-L/llmapibenchmark",
+      "versioningTemplate": "semver"
+    }
   ]
 }
