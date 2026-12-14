@@ -16,6 +16,18 @@
       "automerge": true,
       "automergeType": "pr",
       "ignoreTests": true
+    },
+    {
+      "description": "Automerge modelctl, lint action and webui updates once checks pass",
+      "matchDepNames": [
+        "canonical/inference-snaps",
+        "canonical/inference-snaps-webui"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      // Renovate bypasses the branch ruleset, so let Renovate itself gate the
+      // merge on check status instead of GitHub's native auto-merge.
+      "platformAutomerge": false
     }
   ],
   "customManagers": [
